@@ -1,0 +1,15 @@
+# data and cached embeddings are large: regenerate with the scripts
+data/
+features/
+*.zip
+
+# keep result tables and figures, but not raw per-image predictions
+results/predictions/
+results/few_shot_raw.csv
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+.DS_Store
