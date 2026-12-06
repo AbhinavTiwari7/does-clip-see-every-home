@@ -2,7 +2,6 @@
 
 import argparse
 import os
-import re
 import sys
 
 import pandas as pd
@@ -11,8 +10,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from geofair import plots
 from geofair.data import QUARTILE_LABELS
-
-ROOT = os.path.join(os.path.dirname(__file__), "..")
 
 
 def short(tag: str) -> str:
@@ -58,22 +55,12 @@ def results_markdown(summary: pd.DataFrame, best: str, fewshot: pd.DataFrame | N
     return "\n".join(lines)
 
 
-def update_readme(md: str):
-    path = os.path.join(ROOT, "README.md")
-    with open(path) as f:
-        text = f.read()
-    new = re.sub(r"(<!-- RESULTS:START -->).*?(<!-- RESULTS:END -->)",
-                 lambda m: f"{m.group(1)}\n{md}\n{m.group(2)}", text, flags=re.S)
-    with open(path, "w") as f:
-        f.write(new)
-
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default="results")
     ap.add_argument("--figures", default="figures")
     ap.add_argument("--min-bin-images", type=int, default=30)
-    ap.add_argument("--no-readme", action="store_true")
     args = ap.parse_args()
     R, F = args.results, args.figures
 
@@ -112,8 +99,6 @@ def main():
     md = results_markdown(summary, best, fewshot)
     with open(os.path.join(R, "RESULTS.md"), "w") as f:
         f.write(md + "\n")
-    if not args.no_readme:
-        update_readme(md)
     print(md)
     print(f"\nFigures in {F}/, tables in {R}/RESULTS.md")
 

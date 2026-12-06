@@ -107,7 +107,7 @@ def test_scripts_end_to_end(synthetic, tmp_path):
     run = lambda *a: subprocess.run([sys.executable, *a], check=True, cwd=ROOT)
     run("scripts/run_zero_shot.py", "--features", feat_dir, "--out", res, "--n-boot", "100")
     run("scripts/run_few_shot.py", "--features", feat_dir, "--model", tag, "--k", "2,4", "--seeds", "2", "--out", res)
-    run("scripts/make_figures.py", "--results", res, "--figures", figs, "--no-readme")
+    run("scripts/make_figures.py", "--results", res, "--figures", figs)
     run("scripts/make_gallery.py", "--features", feat_dir, "--results", res, "--model", tag, "--out", figs)
     for f in ["fig1_acc_vs_income.png", "fig2_by_region.png", "fig3_prompt_variants.png",
               "fig4_models_by_quartile.png", "fig5_few_shot.png", "hero.png", "failures.png"]:
