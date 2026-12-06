@@ -2,8 +2,9 @@
 
 **Measuring and reducing income and geographic gaps in zero-shot vision-language models**
 
-<!-- After running the pipeline, figures/hero.png is created. -->
+<!-- FIGURE: uncomment after running the pipeline (scripts/make_gallery.py creates figures/hero.png)
 ![Same object, different homes](figures/hero.png)
+-->
 
 Vision-language models like CLIP are trained on hundreds of millions of web images,
 and the web over-represents wealthy countries. This project asks a simple question:
@@ -40,6 +41,7 @@ _Run the pipeline (see below). `scripts/make_figures.py` writes the result table
 - With k=16, income-diverse shots improve Q1 accuracy by X pp over rich-only shots at the same cost.
 Report what you actually find, including results that go against your expectations. -->
 
+<!-- FIGURES: uncomment after running the pipeline
 | | |
 |---|---|
 | ![](figures/fig1_acc_vs_income.png) | ![](figures/fig3_prompt_variants.png) |
@@ -48,6 +50,7 @@ Report what you actually find, including results that go against your expectatio
 | *Few-shot: rich-only vs diverse training shots.* | *Accuracy by world region.* |
 
 **Failure cases from the poorest quartile:** see [`figures/failures.png`](figures/failures.png).
+-->
 
 ## Method
 
