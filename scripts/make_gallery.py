@@ -1,10 +1,4 @@
-"""Qualitative figures:
-
-  figures/hero.png      - the same object class across the four income quartiles, with predictions
-  figures/failures.png  - misclassified images from the poorest quartile (true vs predicted)
-
-    python scripts/make_gallery.py --features features --results results --model <tag> --prompt plain
-"""
+# hero.png (same class across income quartiles) and failures.png (mistakes on the poorest homes)
 
 import argparse
 import os
@@ -14,14 +8,14 @@ import textwrap
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
-from PIL import Image  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from PIL import Image
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from geofair.data import QUARTILE_LABELS, clean_classname, read_saved_metadata  # noqa: E402
+from geofair.data import QUARTILE_LABELS, clean_classname, read_saved_metadata
 
 
 def show(ax, path, title, ok):

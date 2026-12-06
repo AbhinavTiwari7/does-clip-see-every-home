@@ -1,8 +1,4 @@
-"""A small synthetic Dollar-Street-like dataset for testing the pipeline without a GPU.
-
-Image embeddings are built so that the class signal gets weaker as income falls,
-so a correct pipeline must find a positive Q4 - Q1 gap.
-"""
+# fake dataset for tests. class signal gets weaker as income drops, so the tests should find a gap
 
 import json
 import os

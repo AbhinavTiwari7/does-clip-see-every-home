@@ -1,16 +1,4 @@
-"""Few-shot linear probes: does *who* the training images come from matter?
-
-Controlled experiment. Homes are split into train / test (no home in both).
-From the training homes we build two pools:
-
-    rich_only : images from training homes with income >= the median training income
-    diverse   : images from all training homes
-
-For each class we draw the *same number* of examples from each pool
-(n_c = min(k, available in rich pool, available in diverse pool)), fit a logistic
-regression on frozen embeddings, and compare accuracy per income quartile on the
-test homes. The only difference between the two regimes is where the shots come from.
-"""
+# few-shot linear probe: rich-only vs diverse training examples, same number of examples per class in both
 
 from __future__ import annotations
 
@@ -36,7 +24,7 @@ def split_homes(df: pd.DataFrame, test_frac: float = 0.5, seed: int = 0) -> tupl
 def matched_shots(
     y: np.ndarray, pool_a: np.ndarray, pool_b: np.ndarray, k: int, rng: np.random.Generator
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Sample the same number of examples per class from two index pools."""
+    # sample the same number of examples per class from two index pools
     a_idx, b_idx = [], []
     for c in np.unique(y[pool_a]):
         ca, cb = pool_a[y[pool_a] == c], pool_b[y[pool_b] == c]

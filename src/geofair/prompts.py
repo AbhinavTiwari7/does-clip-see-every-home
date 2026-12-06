@@ -1,10 +1,4 @@
-"""Prompt variants used for zero-shot classification.
-
-plain     : "a photo of a {c}."
-ensemble  : average of several generic photo templates
-home      : "a photo of a {c} in a home."
-country   : "a photo of a {c} in a home in {country}."  (uses the image's country metadata)
-"""
+# prompt templates for zero-shot
 
 PLAIN = ["a photo of a {c}."]
 

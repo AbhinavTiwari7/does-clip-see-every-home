@@ -10,11 +10,11 @@ ROOT = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, os.path.join(ROOT, "src"))
 sys.path.insert(0, os.path.dirname(__file__))
 
-from geofair.data import load_metadata, parse_income, parse_topics, read_saved_metadata, save_metadata  # noqa: E402
-from geofair.few_shot import matched_shots, run_few_shot  # noqa: E402
-from geofair.metrics import cluster_bootstrap_ci, disparity_summary, topk_correct  # noqa: E402
-from geofair.zero_shot import country_conditioned_scores, zero_shot_scores  # noqa: E402
-from synthetic import make_dataset, make_features  # noqa: E402
+from geofair.data import load_metadata, parse_income, parse_topics, read_saved_metadata, save_metadata
+from geofair.few_shot import matched_shots, run_few_shot
+from geofair.metrics import cluster_bootstrap_ci, disparity_summary, topk_correct
+from geofair.zero_shot import country_conditioned_scores, zero_shot_scores
+from synthetic import make_dataset, make_features
 
 
 def test_parsers():
@@ -104,7 +104,7 @@ def test_few_shot_runs(synthetic):
 def test_scripts_end_to_end(synthetic, tmp_path):
     root, _, _, feat_dir, tag = synthetic
     res, figs = str(tmp_path / "results"), str(tmp_path / "figures")
-    run = lambda *a: subprocess.run([sys.executable, *a], check=True, cwd=ROOT)  # noqa: E731
+    run = lambda *a: subprocess.run([sys.executable, *a], check=True, cwd=ROOT)
     run("scripts/run_zero_shot.py", "--features", feat_dir, "--out", res, "--n-boot", "100")
     run("scripts/run_few_shot.py", "--features", feat_dir, "--model", tag, "--k", "2,4", "--seeds", "2", "--out", res)
     run("scripts/make_figures.py", "--results", res, "--figures", figs, "--no-readme")

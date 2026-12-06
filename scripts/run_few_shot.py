@@ -1,7 +1,4 @@
-"""Few-shot linear probe experiment: rich-only vs income-diverse training shots (matched counts).
-
-    python scripts/run_few_shot.py --features features --model ViT-B-16__laion2b_s34b_b88k
-"""
+# python scripts/run_few_shot.py --features features --model ViT-B-16-SigLIP__webli
 
 import argparse
 import os
@@ -11,9 +8,9 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from geofair.data import read_saved_metadata  # noqa: E402
-from geofair.few_shot import run_few_shot, summarise_few_shot  # noqa: E402
-from geofair.zero_shot import load_features  # noqa: E402
+from geofair.data import read_saved_metadata
+from geofair.few_shot import run_few_shot, summarise_few_shot
+from geofair.zero_shot import load_features
 
 
 def main():

@@ -1,10 +1,5 @@
-"""Download the Dollar Street test split (metadata CSV + images) from the Hugging Face Hub.
-
-    python scripts/download_data.py --out data/
-
-To use the full MLCommons release instead (about 100 GB), download it from Kaggle
-(mlcommons/the-dollar-street-dataset) and pass --csv / --images to extract_features.py.
-"""
+# downloads the dollar street test split from huggingface
+# python scripts/download_data.py --out data
 
 import argparse
 import os

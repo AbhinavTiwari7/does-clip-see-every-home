@@ -1,14 +1,5 @@
-"""Encode every image and every prompt once per model and cache the embeddings.
-
-    python scripts/extract_features.py --csv data/dollar_street_test.csv --images data/images \
-        --models ViT-B-32:openai,ViT-L-14:openai,ViT-B-16:laion2b_s34b_b88k,ViT-B-16-SigLIP:webli
-
-Outputs (per model tag):
-    features/metadata.csv, features/classnames.json
-    features/<tag>/image_feats.npz          (feats [N, D], image_ids [N])
-    features/<tag>/text_<variant>.npz       (feats [C, D])  or, for 'country',
-                                            (feats [K, C, D], countries [K], fallback [C, D])
-"""
+# encode all images + prompts once per model and save to features/<model>/
+# python scripts/extract_features.py --csv data/dollar_street_test.csv --images data/images --models ViT-B-32:openai
 
 import argparse
 import os
@@ -18,8 +9,8 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from geofair.data import clean_classname, load_metadata, save_metadata  # noqa: E402
-from geofair.prompts import COUNTRY, VARIANTS, fill  # noqa: E402
+from geofair.data import clean_classname, load_metadata, save_metadata
+from geofair.prompts import COUNTRY, VARIANTS, fill
 
 
 def model_tag(name: str, pretrained: str) -> str:
@@ -27,7 +18,7 @@ def model_tag(name: str, pretrained: str) -> str:
 
 
 def encode_texts(model, tokenizer, prompts_per_class, device, torch):
-    """prompts_per_class: list (C) of lists of prompts. Returns [C, D] averaged, normalised embeddings."""
+    # prompts_per_class: list (C) of lists of prompts. Returns [C, D] averaged, normalised embeddings
     out = []
     with torch.no_grad():
         for prompts in prompts_per_class:

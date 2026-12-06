@@ -1,7 +1,4 @@
-"""Zero-shot evaluation of every cached model x prompt variant, broken down by income and region.
-
-    python scripts/run_zero_shot.py --features features --out results
-"""
+# zero-shot results for every model and prompt, split by income quartile / region / income bin
 
 import argparse
 import os
@@ -12,9 +9,9 @@ import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from geofair.data import read_saved_metadata  # noqa: E402
-from geofair.metrics import disparity_summary, group_accuracy, income_bins, topk_correct  # noqa: E402
-from geofair.zero_shot import load_features, scores_for_variant  # noqa: E402
+from geofair.data import read_saved_metadata
+from geofair.metrics import disparity_summary, group_accuracy, income_bins, topk_correct
+from geofair.zero_shot import load_features, scores_for_variant
 
 
 def main():

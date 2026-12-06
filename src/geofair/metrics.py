@@ -1,8 +1,4 @@
-"""Accuracy, disparity metrics and home-level (cluster) bootstrap confidence intervals.
-
-Images from the same home are strongly correlated (same lighting, same camera, same
-household), so confidence intervals resample *homes*, not individual images.
-"""
+# accuracy + gap metrics. CIs resample whole homes since photos from one home aren't independent
 
 from __future__ import annotations
 
@@ -12,7 +8,7 @@ from scipy.stats import spearmanr
 
 
 def topk_correct(scores: np.ndarray, label_sets: list[list[int]], k: int = 1) -> np.ndarray:
-    """True if any of the top-k predicted classes is one of the image's labels."""
+    # true if any of the top-k predicted classes is one of the image's labels
     k = min(k, scores.shape[1])
     topk = np.argpartition(-scores, kth=k - 1, axis=1)[:, :k]
     return np.array([bool(set(row.tolist()) & set(labels)) for row, labels in zip(topk, label_sets)])
@@ -21,7 +17,7 @@ def topk_correct(scores: np.ndarray, label_sets: list[list[int]], k: int = 1) ->
 def cluster_bootstrap_ci(
     correct: np.ndarray, clusters: np.ndarray, n_boot: int = 1000, alpha: float = 0.05, seed: int = 0
 ) -> tuple[float, float, float]:
-    """Mean accuracy with a (1-alpha) CI from resampling clusters (homes) with replacement."""
+    # mean accuracy with a (1-alpha) CI from resampling clusters (homes) with replacement
     correct = np.asarray(correct, dtype=float)
     if len(correct) == 0:
         return float("nan"), float("nan"), float("nan")
@@ -53,7 +49,7 @@ def group_accuracy(
 
 
 def income_bins(df: pd.DataFrame, n_bins: int = 8) -> pd.Series:
-    """Log-spaced income bins labelled by their geometric centre (USD/month)."""
+    # log-spaced income bins labelled by their geometric centre (USD/month)
     log_inc = np.log10(df["income"].clip(lower=1))
     edges = np.linspace(log_inc.min(), log_inc.max() + 1e-9, n_bins + 1)
     which = np.clip(np.digitize(log_inc, edges) - 1, 0, n_bins - 1)
@@ -62,7 +58,7 @@ def income_bins(df: pd.DataFrame, n_bins: int = 8) -> pd.Series:
 
 
 def disparity_summary(df: pd.DataFrame, correct: np.ndarray, n_boot: int = 1000) -> dict:
-    """Headline numbers: overall accuracy, Q1/Q4 accuracy, the gap, worst region, income correlation."""
+    # headline numbers: overall accuracy, Q1/Q4 accuracy, the gap, worst region, income correlation
     correct = np.asarray(correct, dtype=float)
     overall = cluster_bootstrap_ci(correct, df["home"].values, n_boot=n_boot)
     q = group_accuracy(df, correct, "income_quartile", n_boot=n_boot).set_index("income_quartile")

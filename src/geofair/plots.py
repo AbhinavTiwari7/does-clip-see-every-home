@@ -1,4 +1,4 @@
-"""Figures. All functions take result tables and write a PNG."""
+# plotting functions
 
 from __future__ import annotations
 
@@ -7,11 +7,11 @@ import os
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 
-from .data import QUARTILE_LABELS  # noqa: E402
+from .data import QUARTILE_LABELS
 
 PALETTE = ["#2a6fdb", "#e07a1f", "#1b9e77", "#c2185b", "#7b5ea7", "#5f6b73"]
 
@@ -29,7 +29,7 @@ def _save(fig, path):
 
 
 def acc_vs_income(by_bin: pd.DataFrame, path: str, title: str = "Zero-shot accuracy vs household income"):
-    """by_bin columns: model, income_bin, acc, ci_lo, ci_hi."""
+    # by_bin columns: model, income_bin, acc, ci_lo, ci_hi
     fig, ax = plt.subplots(figsize=(7, 4.2))
     for i, (model, sub) in enumerate(by_bin.groupby("model", sort=False)):
         sub = sub.sort_values("income_bin")
@@ -45,7 +45,7 @@ def acc_vs_income(by_bin: pd.DataFrame, path: str, title: str = "Zero-shot accur
 
 
 def quartile_bars(table: pd.DataFrame, series_col: str, path: str, title: str):
-    """table columns: <series_col>, income_quartile, acc, ci_lo, ci_hi. Grouped bars per quartile."""
+    # table columns: <series_col>, income_quartile, acc, ci_lo, ci_hi. Grouped bars per quartile
     series = list(dict.fromkeys(table[series_col]))
     x = np.arange(len(QUARTILE_LABELS))
     w = 0.8 / max(len(series), 1)
@@ -77,7 +77,7 @@ def region_bars(by_region: pd.DataFrame, path: str, title: str):
 
 
 def few_shot_gap(summary: pd.DataFrame, path: str, title: str):
-    """Accuracy on the poorest quartile (solid) and richest quartile (dashed) vs k, per regime."""
+    # accuracy on the poorest quartile (solid) and richest quartile (dashed) vs k, per regime
     fig, ax = plt.subplots(figsize=(7, 4))
     for i, regime in enumerate(["rich_only", "diverse"]):
         for group, ls in [(QUARTILE_LABELS[0], "-"), (QUARTILE_LABELS[-1], "--")]:

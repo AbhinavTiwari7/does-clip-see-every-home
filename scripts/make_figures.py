@@ -1,7 +1,4 @@
-"""Make all figures and the results tables, and write them into README.md.
-
-    python scripts/make_figures.py --results results --figures figures
-"""
+# makes the plots and results/RESULTS.md
 
 import argparse
 import os
@@ -12,8 +9,8 @@ import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from geofair import plots  # noqa: E402
-from geofair.data import QUARTILE_LABELS  # noqa: E402
+from geofair import plots
+from geofair.data import QUARTILE_LABELS
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 
@@ -56,7 +53,7 @@ def results_markdown(summary: pd.DataFrame, best: str, fewshot: pd.DataFrame | N
             g = f[f["regime"] == regime].set_index("group")
             if g.empty:
                 continue
-            cell = lambda grp: f"{100 * g.loc[grp, 'acc_mean']:.1f} ± {100 * g.loc[grp, 'acc_std']:.1f}"  # noqa: E731
+            cell = lambda grp: f"{100 * g.loc[grp, 'acc_mean']:.1f} ± {100 * g.loc[grp, 'acc_std']:.1f}"
             lines.append(f"| {regime} | {cell('all')} | {cell(QUARTILE_LABELS[0])} | {cell(QUARTILE_LABELS[-1])} |")
     return "\n".join(lines)
 

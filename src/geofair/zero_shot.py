@@ -1,4 +1,4 @@
-"""Zero-shot classification from cached image and text embeddings."""
+# zero-shot classification using the cached embeddings
 
 from __future__ import annotations
 
@@ -12,14 +12,14 @@ def l2norm(x: np.ndarray) -> np.ndarray:
 
 
 def zero_shot_scores(img: np.ndarray, text: np.ndarray) -> np.ndarray:
-    """Cosine similarity between N image embeddings and C class embeddings -> (N, C)."""
+    # cosine similarity between N image embeddings and C class embeddings -> (N, C)
     return l2norm(img) @ l2norm(text).T
 
 
 def country_conditioned_scores(
     img: np.ndarray, countries: np.ndarray, text_by_country: dict[str, np.ndarray], fallback: np.ndarray
 ) -> np.ndarray:
-    """Like zero_shot_scores, but each image is scored against prompts that mention its own country."""
+    # like zero_shot_scores, but each image is scored against prompts that mention its own country
     img = l2norm(img)
     out = np.empty((img.shape[0], fallback.shape[0]), dtype=np.float32)
     for c in np.unique(countries):
@@ -29,7 +29,7 @@ def country_conditioned_scores(
 
 
 def load_features(features_dir: str, tag: str) -> tuple[np.ndarray, dict]:
-    """Load cached image features and every text-feature variant for one model tag."""
+    # load cached image features and every text-feature variant for one model tag
     d = os.path.join(features_dir, tag)
     img = np.load(os.path.join(d, "image_feats.npz"), allow_pickle=True)
     texts = {}

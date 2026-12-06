@@ -1,12 +1,4 @@
-"""Loading and standardising Dollar Street metadata.
-
-The public releases of Dollar Street (Kaggle / MLCommons full set, Hugging Face test
-split) use slightly different column names. `load_metadata` maps them onto one
-standard schema:
-
-    image_id, path, topics (list[str]), income (float, USD/month),
-    country, region, home, income_quartile, label_idx (list[int])
-"""
+# loading dollar street metadata into one standard format (column names differ between releases)
 
 from __future__ import annotations
 
@@ -49,7 +41,7 @@ COUNTRY_TO_REGION = {c: r for r, cs in _REGIONS.items() for c in cs.split(",")}
 
 
 def find_column(df: pd.DataFrame, key: str, required: bool = True) -> str | None:
-    """Return the name of the column in `df` that holds `key`, using ALIASES."""
+    # return the name of the column in `df` that holds `key`, using ALIASES
     lower = {c.lower(): c for c in df.columns}
     for cand in ALIASES[key]:
         if cand in df.columns:
@@ -65,7 +57,7 @@ def find_column(df: pd.DataFrame, key: str, required: bool = True) -> str | None
 
 
 def parse_income(x) -> float:
-    """Parse '$1,234', '1234.5' or 1234 into a float (USD per month)."""
+    # parse '$1,234', '1234.5' or 1234 into a float (USD per month)
     if isinstance(x, (int, float, np.integer, np.floating)):
         return float(x)
     if x is None or (isinstance(x, str) and not x.strip()):
@@ -78,7 +70,7 @@ def parse_income(x) -> float:
 
 
 def parse_topics(x) -> list[str]:
-    """Parse topics stored as a list, a JSON/Python list string, or comma-separated text."""
+    # parse topics stored as a list, a JSON/Python list string, or comma-separated text
     if isinstance(x, (list, tuple, np.ndarray)):
         return [str(t).strip() for t in x if str(t).strip()]
     if x is None or (isinstance(x, float) and np.isnan(x)):
@@ -94,13 +86,13 @@ def parse_topics(x) -> list[str]:
 
 
 def clean_classname(topic: str) -> str:
-    """Turn a raw topic tag into a natural-language class name for prompts."""
+    # turn a raw topic tag into a natural-language class name for prompts
     name = topic.replace("_", " ").replace("/", " or ")
     return re.sub(r"\s+", " ", name).strip().lower()
 
 
 def resolve_paths(rel_paths: list[str], images_dir: str) -> list[str | None]:
-    """Join relative paths with `images_dir`; fall back to a filename index if needed."""
+    # join relative paths with `images_dir`; fall back to a filename index if needed
     direct = [os.path.join(images_dir, p) for p in rel_paths]
     if all(os.path.exists(p) for p in direct):
         return direct
@@ -112,7 +104,7 @@ def resolve_paths(rel_paths: list[str], images_dir: str) -> list[str | None]:
 
 
 def build_label_space(topics: pd.Series, min_images: int) -> list[str]:
-    """Topics that occur in at least `min_images` images, sorted alphabetically."""
+    # topics that occur in at least `min_images` images, sorted alphabetically
     counts = pd.Series([t for ts in topics for t in set(ts)]).value_counts()
     return sorted(counts[counts >= min_images].index.tolist())
 
@@ -129,10 +121,6 @@ def load_metadata(
     min_images_per_class: int = 20,
     check_images: bool = True,
 ) -> tuple[pd.DataFrame, list[str]]:
-    """Load Dollar Street metadata into the standard schema.
-
-    Returns the dataframe and the list of class names (raw topic tags) in label order.
-    """
     raw = pd.read_csv(csv_path)
     c_path = find_column(raw, "path")
     c_topics = find_column(raw, "topics")
